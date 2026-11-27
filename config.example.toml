@@ -1,0 +1,30 @@
+# Oibang configuration.
+# Copy this file to `config.toml` (same folder) and edit it. Every key is optional;
+# anything you leave out uses the default shown here.
+
+timezone = "Asia/Jakarta"
+# Where the database and logs live. Empty = %LOCALAPPDATA%\Oibang on Windows.
+data_dir = ""
+log_level = "INFO"            # DEBUG also logs what you said and what Claude answered
+
+[brain]
+# "subscription" = use the Claude Code login on this laptop (your Claude plan).
+# "api_key"      = use an Anthropic API key (set it with `uv run oibang set-key`,
+#                  or the ANTHROPIC_API_KEY environment variable).
+auth = "subscription"
+model = "claude-haiku-5-5"    # e.g. claude-sonnet-5-5, claude-opus-5-5
+effort = "low"                # low | medium | high | xhigh | max
+max_turns = 8                 # max tool-use rounds per request
+session_max_turns = 30        # start a fresh conversation after this many turns (keeps it fast/cheap)
+persona_file = "prompts/persona.md"
+
+[reminders]
+default_lead_minutes = 10     # "meeting jam 3" -> reminder at 14:50
+snooze_minutes = 10
+missed_grace_hours = 12       # reminders missed longer ago than this are skipped silently
+
+[notify]
+sound = true
+volume = 0.8                  # 0.0 - 1.0
+quiet_hours_start = "22:00"   # toast only, no sound/voice, in this window
+quiet_hours_end = "07:00"

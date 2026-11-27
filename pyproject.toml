@@ -1,0 +1,53 @@
+[project]
+name = "oibang"
+version = "0.1.0"
+description = "Oibang - voice-first personal assistant (\"Oi, Bang!\") powered by Claude"
+authors = [
+    { name = "adityaokke", email = "adityaokke@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "claude-agent-sdk>=0.2.189",
+    "desktop-notifier>=6.2.0",
+    "keyring>=25.7.0",
+    "numpy>=2.5.5",
+    "pydantic>=2.14.4",
+    "python-dateutil>=4.0.0",
+    "sounddevice>=0.5.6",
+    "soundfile>=0.14.0",
+    "tzdata>=2026.6",
+]
+
+[project.scripts]
+oibang = "oibang.cli:main"
+
+[project.optional-dependencies]
+voice = [
+    "faster-whisper>=1.2.1",
+    "nvidia-cublas-cu12>=12.9.2.10 ; sys_platform == 'win32'",
+    "nvidia-cudnn-cu12>=9,<10 ; sys_platform == 'win32'",
+    "piper-tts>=1.8.0",
+    "pynput>=1.8.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.23,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+[tool.uv]
+# The Microsoft Store Python silently redirects writes under %LOCALAPPDATA%,
+# which hides Oibang's database and logs. Always use uv's own CPython.
+python-preference = "only-managed"
+# Pick package versions that ship Windows wheels (some NVIDIA CUDA wheels are Linux-only).
+required-environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

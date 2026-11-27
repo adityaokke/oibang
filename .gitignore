@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# Personal config and local data never go into git
+config.toml
+*.db
+*.log
+debug_audio/
+.env
